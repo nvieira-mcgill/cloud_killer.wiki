@@ -75,46 +75,71 @@ Fits the chosen day of EPIC data by maximizing the likelihood.
 **Output:** chisq OR reduced chisq
 
 ***
-**`function`**
+**`lnlike(alpha, time, ref, ref_err)`**
 
-**Input:** 
+**Input:** array of albedos A(phi) to feed into the forward model and the time, 
+    lightcurve, and error on the lightcurve of the data being fit
 
-**Output:** 
+**Output:** ln(likelihood)
 
-***
-**`function`**
-
-**Input:** 
-
-**Output:** 
+Feeds the albedos into the forward model and produces a model, compares 
+    the model to the data, then assesses the likelihood of a set of 
+    given observations. Likelihood assessed using chisq.
 
 ***
-**`function`**
+**`opt_lnlike(alpha, time, ref, ref_err)`**
 
-**Input:** 
+**Input:** guesses for the fit parameters (alpha, an array of albedos, 
+    representing A(phi)) and the time, lightcurve, and error on the lightcurve 
+    of the data being fit 
 
-**Output:** 
+**Output:** The values of albedos with maximum likelihood
+
+Maximizes the ln(likelihood).
 
 ***
-**`function`**
+**`lnprior(alpha)`**
 
-**Input:** 
+**Input:** guesses for the fit parameters (alpha, an array of albedos,
+    representing A(phi))
 
-**Output:** 
+**Output:** The ln(prior) for a given set of albedos 
+
+***
+**`lnpost(alpha, time, ref, ref_err)`**
+
+**Input:** guesses for the fit parameters (alpha, an array of albedos,
+    representing A(phi)) and the time, lightcurve, and error on the lightcurve 
+    of the data being fit 
+
+**Output:** ln(posterior)
 
 ## 4. Emcee
-**`function`**
+**`init_walkers(alpha, time, ref, ref_err, ndim, nwalkers)`**
 
-**Input:** 
+**Input:** guesses for the fit parameters (alpha, an array of albedos,
+    representing A(phi)), the time, lightcurve, and error on the lightcurve of 
+    the data being fit, the number of dimensions (i.e., albedo  slices to be 
+    fit), and the number of walkers to initialize
 
-**Output:** 
+**Output:** the initial positions of all walkers in the ndim-dimensional 
+    parameter space
+
+Initializes the walkers in albedo-space in a Gaussian "ball" centered 
+on the parameters which maximize the likelihood.
 
 ***
-**`function`**
+**`make_chain(nwalkers, nsteps, ndim, day=None, alpha=None)`**
 
-**Input:** 
+**Input:** the number of albedo slices (parameters) being fit, the number of 
+    walkers, and the number of steps to take in the chain, and either the day
+    of interest in the EPIC data or an array of artificial albedos 
 
-**Output:** 
+**Output:** an emcee sampler object's chain
+
+Runs MCMC on either EPIC data for the given day of interest to see if MCMC 
+can obtain the map A(phi) which produced the lightcurve, OR, runs MCMC with
+some artificial albedo map A(phi) to see if MCMC can recover the input map.
 
 ***
 **`function`**
