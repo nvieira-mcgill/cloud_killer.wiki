@@ -153,18 +153,21 @@ Computes the lightcurve A*(t) predicted by the forward model.
 **Input:** 
 
 **Output:** 
+
 ***
 **`function`**
 
 **Input:** 
 
 **Output:** 
+
 ***
 **`function`**
 
 **Input:** 
 
 **Output:** 
+
 ***
 **`function`**
 
