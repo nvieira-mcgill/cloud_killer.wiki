@@ -55,18 +55,24 @@ Computes the lightcurve A*(t) predicted by the forward model.
 "Fits" the chosen day of EPIC data with the forward model by just plugging in the EPIC data directly. This amounts to interpreting the lightcurve  A*(t) as an albedo map A(phi).
 
 ***
-**`function`**
+**`fit_EPIC_maxlike(day, ndim, plot_raw=False, verbose=False)`**
 
-**Input:** 
+**Input:** a day of interest in the EPIC data, the number of slices in the
+    albedo map to be produced, a boolean indicating whether to
+    plot the raw data separately, and a boolean indicating whether to print 
+    the timespan, phi-span, and initial phi of the fit. 
 
-**Output:** 
+**Output:** None
+
+Fits the chosen day of EPIC data by maximizing the likelihood.
 
 ## 3. Statistics
-**`function`**
+**`chisq_calc(data, data_err, model, reduced=False, verbose=False)`**
 
-**Input:** 
+**Input:** data, error on data, a model to data, a boolean speciying which 
+    chisq to return and a boolean indicating whether to print the reduced chisq
 
-**Output:** 
+**Output:** chisq OR reduced chisq
 
 ***
 **`function`**
