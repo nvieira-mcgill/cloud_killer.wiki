@@ -61,7 +61,6 @@ Computes the lightcurve A*(t) predicted by the forward model.
 **Output:** 
 
 ## 3. Statistics
-***
 **`function`**
 
 **Input:** 
@@ -97,7 +96,6 @@ Computes the lightcurve A*(t) predicted by the forward model.
 **Output:** 
 
 ## 4. Emcee
-***
 **`function`**
 
 **Input:** 
@@ -147,7 +145,6 @@ Computes the lightcurve A*(t) predicted by the forward model.
 **Output:** 
 
 ## 5. MCMC results
-***
 **`function`**
 
 **Input:** 
@@ -169,6 +166,28 @@ Computes the lightcurve A*(t) predicted by the forward model.
 **Output:** 
 
 ***
+**`function`**
+
+**Input:** 
+
+**Output:** 
+
+
+## 5. Visualizing results
+**`function`**
+
+**Input:** 
+
+**Output:** 
+
+***
+**`function`**
+
+**Input:** 
+
+**Output:** 
+
+## 6. Utility
 **`function`**
 
 **Input:** 
