@@ -5,4 +5,6 @@ to debug and test the software. Running through the function `run_all()` in `lib
 idea what functions are at your disposal. 
 
 A schematic can be used to roughly show how to use this software:
-![](https://drive.google.com/open?id=1UsO2mlGFt4g7rO5K-Joxxsq6jqcVOfGa)
+![](https://drive.google.com/open?id=17TXPdMCEjORyuNJIFfFQv6iQ9G3YHxgY)
+
+
