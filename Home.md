@@ -1,1 +1,7 @@
 # How to use this software:
+
+Two scripts here make up the actual software and two others, `lib_test.py` and `minima_test.py`, are used 
+to debug and test the software. Running through the function `run_all()` in `lib_test` will give you a good
+idea what functions are at your disposal. 
+
+A schematic 
