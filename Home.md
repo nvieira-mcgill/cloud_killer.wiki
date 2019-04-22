@@ -11,8 +11,9 @@ idea what functions are at your disposal to solve the inverse problem.
 2. Forward model
 3. Statistics
 4. Emcee
-5. Visualizing results
-6. Utility 
+5. MCMC results
+6. Visualizing results
+7. Utility 
 
 These are outlined here. 
 
@@ -173,7 +174,7 @@ Computes the lightcurve A*(t) predicted by the forward model.
 **Output:** 
 
 
-## 5. Visualizing results
+## 6. Visualizing results
 **`function`**
 
 **Input:** 
@@ -187,7 +188,7 @@ Computes the lightcurve A*(t) predicted by the forward model.
 
 **Output:** 
 
-## 6. Utility
+## 7. Utility
 **`function`**
 
 **Input:** 
