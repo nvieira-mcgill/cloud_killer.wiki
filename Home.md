@@ -4,4 +4,5 @@ Two scripts here make up the actual software and two others, `lib_test.py` and `
 to debug and test the software. Running through the function `run_all()` in `lib_test` will give you a good
 idea what functions are at your disposal. 
 
-A schematic 
+A schematic can be used to roughly show how to use this software:
+![](https://drive.google.com/open?id=1UsO2mlGFt4g7rO5K-Joxxsq6jqcVOfGa)
