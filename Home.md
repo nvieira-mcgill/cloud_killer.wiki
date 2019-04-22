@@ -223,18 +223,20 @@ designed to be run many times, appending always to the same file, to then
 compare several days of data.
 
 ***
-**`mcmc_write_percentile(day, chain, burnin, pers=50, output_file=None)**
+**`mcmc_write_percentile(day, chain, burnin, pers=50, output_file=None)`**
 
 **Input:** the day being fit, an emcee sampler chain, the steps taken during 
     the burnin, the percentile we wish to write to a file, and the name of an 
     output file (optional; set automatically if none is given) 
 
-**Output:** Currently only writes one percentile at a time. 
+**Output:** None
 
 Writes the given percentile (default 50th, i.e., the median) returned by 
 MCMC to a tab-delimited file for later loading in. Each column represents
 an albedo slice. This function is designed to be run many times, 
 appending always to the same file, to then compare several days of data.
+
+Currently only writes one percentile at a time. 
 
 
 ## 6. Visualizing results
