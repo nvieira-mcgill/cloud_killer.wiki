@@ -142,89 +142,139 @@ can obtain the map A(phi) which produced the lightcurve, OR, runs MCMC with
 some artificial albedo map A(phi) to see if MCMC can recover the input map.
 
 ***
-**`function`**
+**`flatten_chain(chain, burnin)`**
 
-**Input:** 
+**Input:** an emcee sampler chain and the steps taken during the burnin
 
-**Output:** 
-
-***
-**`function`**
-
-**Input:** 
-
-**Output:** 
+**Output:** a flattened chain, ignoring all steps pre-burnin
 
 ***
-**`function`**
+**`walker_paths_1dim(chain, dimension)`**
 
-**Input:** 
+**Input:** an emcee sampler chain and the dimension (parameter, beginning 
+    at 0 and ending at ndim-1) of interest
 
-**Output:** 
+**Output:** (nwalker x nsteps) 2D array of paths for each walker
 
-***
-**`function`**
-
-**Input:** 
-
-**Output:** 
+Builds a 2D array where each entry in the array represents a single walker 
+and each subarray contains the path taken by a particular walker in 
+parameter space. 
 
 ***
-**`function`**
+**`plot_walkers_1dim(chain, dimension)`**
 
-**Input:** 
+**Input:** a chain produced by emcee and the dimension (parameter, beginning 
+    at 0 and ending at ndim-1) we wish to plot
 
-**Output:** 
+**Output:** None
+
+Plots the paths of all walkers for a single dimension (parameter) in the 
+given chain. 
+
+***
+**`plot_walkers_all(chain)`**
+
+**Input:** an emcee sampler chain
+
+**Output:** None
+
+Plots the paths of all walkers for all dimensions (parameters). Each 
+parameter is represented in its own subplot.
+
+***
+**`cornerplot(chain, burnin)`**
+
+**Input:** an emcee sampler chain and the steps taken during the burnin
+
+**Output:** None
+
+Produces a corner plot for the fit parameters.
 
 ## 5. MCMC results
-**`function`**
+**`mcmc_results(chain, burnin)`**
 
-**Input:** 
+**Input:** an emcee sampler chain and the steps taken during the burnin
 
-**Output:** 
+**Output:** an array representing the mean albedo map found via MCMC
 
-***
-**`function`**
-
-**Input:** 
-
-**Output:** 
+Averages the position of all walkers in each dimension of parameter space 
+to obtain the mean MCMC results 
 
 ***
-**`function`**
+**`mcmc_percentiles(chain, burnin, pers=[16,84])`**
 
-**Input:** 
+**Input:** an emcee sampler chain and the steps taken during the burnin
 
-**Output:** 
+**Output:** an array of the percentiles desired by the user (default: 16th and 
+    84th) found by MCMC
 
 ***
-**`function`**
+**`mcmc_write(day, chain, burnin, output_file=None)`**
 
-**Input:** 
+**Input:** the day being fit, an emcee sampler chain, the steps taken during 
+    the burnin, and the name of an output file (optional; set automatically
+    if none is given)
 
-**Output:** 
+**Output:** None
+
+Writes the parameters returned by MCMC to a tab-delimited file for 
+later loading in. Each column represents an albedo slice. This function is 
+designed to be run many times, appending always to the same file, to then 
+compare several days of data.
+
+***
+**`mcmc_write_percentile(day, chain, burnin, pers=50, output_file=None)**
+
+**Input:** the day being fit, an emcee sampler chain, the steps taken during 
+    the burnin, the percentile we wish to write to a file, and the name of an 
+    output file (optional; set automatically if none is given) 
+
+**Output:** Currently only writes one percentile at a time. 
+
+Writes the given percentile (default 50th, i.e., the median) returned by 
+MCMC to a tab-delimited file for later loading in. Each column represents
+an albedo slice. This function is designed to be run many times, 
+appending always to the same file, to then compare several days of data.
 
 
 ## 6. Visualizing results
-**`function`**
+**`map_into_fwdmod(chain, burnin, nsamples=None, day=None)`**
 
-**Input:** 
+**Input:** an emcee sampler chain, the steps taken during the burnin, the 
+    number of random samples to take (default None), and the day of EPIC data 
+    which we are fitting (default is None, in which case, we are plotting 
+    the MCMC results for artificial data)
 
-**Output:** 
+**Output:** None
+
+If nsamples is None (default), plots only the result of plugging in the 
+mean MCMC results (i.e., A(phi)) into the forward model. If an integer is 
+given, takes nsamples random samples and plots them as semi-transparent 
+black lines.
 
 ***
-**`function`**
+**`map_into_eckert(params, nlats=200, nlons=200, day=None)`**
 
-**Input:** 
+**Input:** the params from MCMC, the no. of latitude points to use (200 by 
+    default for resolution purposes), the no. of longitude points to use (200 
+    by default so that the gradient between different filled  contours is 
+    sharp), and the date of interest for the EPIC data, if desired
 
-**Output:** 
+**Output:** None
+
+Produces a map of the Earth with filled countours corresponding to the 
+albedo of a given slice. 
+
+** CURRENTLY ONLY WORKS FOR 6 OR 8 SLICES. Should be generalized.
 
 ## 7. Utility
-**`function`**
+**`date_after(d)`**
 
-**Input:** 
+**Input:** an integer d
 
-**Output:** 
+**Output:** the date, d days after 2015-06-13 00:00:00.000
+
+Quickly find out the actual calendar date of some day in the EPIC dataset.
 
 
 
