@@ -4,13 +4,7 @@ Before attempting to use this software, read [Cowan et. al.](http://www.physics.
 
 Two scripts here make up the actual software: `cloud_killer_lib.py` and `cloud_killer.py`. Two others, `lib_test.py` and `minima_test.py`, are used to debug and test the software. Running through the function `run_all()` in `lib_test` will give you a good idea what functions are at your disposal to solve the inverse problem. Running through `cloud_killer` will tell you how we then take the albedo maps inferred from multiple 24h periods and combine them to try and make cloudless albedo maps. 
 
-## "Good" and "Great" days 
-The EPIC instrument acquires images of Earth between 13 and 22 times per 24h period. The result of this variation is that certain 24h-lightcurves simply have a better time resolution and are easier/more interesting to fit. I've therefore defined "good" days to be days which, first of all, do not contain any NaNs (Not A Number) in their lightcurve. "Great" days are days which do not contain nans and also contain at least 17 data points over a 24h period. If you want to use these good or great days, I've written these days to two files, `good_days.dat` and `great_days.dat`, for this purpose. These files are contained [here.](https://github.com/nvieira-mcgill/cloud_killer/tree/master/good_great) The great days are used, for example, in `lib_test()`:    
 
-   df = open("great_days.dat", "r")     contents = df.readlines()
-        great_days = [int(c) for c in contents]
-        test_date = random.choice(great_days)
-        df.close()
 
 
 ## cloud_killer_lib
@@ -127,3 +121,19 @@ Is all that's needed. To see an Eckert projection instead,
 
 
 Will suffice. Similarly to `lib_test`, all of these steps are carried out in `minima_test.py`. 
+
+
+## "Good" and "Great" days 
+The EPIC instrument acquires images of Earth between 13 and 22 times per 24h period. The result of this variation is that certain 24h-lightcurves simply have a better time resolution and are easier/more interesting to fit. I've therefore defined "good" days to be days which, first of all, do not contain any NaNs (Not A Number) in their lightcurve. "Great" days are days which do not contain nans and also contain at least 17 data points over a 24h period. If you want to use these good or great days, I've written these days to two files, `good_days.dat` and `great_days.dat`, for this purpose. These files are contained [here.](https://github.com/nvieira-mcgill/cloud_killer/tree/master/good_great) The great days are used, for example, in the `run_all()` function in `lib_test()`:    
+
+    df = open("great_days.dat", "r")     
+    contents = df.readlines()
+    great_days = [int(c) for c in contents]
+    test_date = random.choice(great_days)
+    df.close()
+
+Which allows you to randomly select a great date for testing. Similarly, you can use a for-loop to produce a chain, extract the results, write them to a file, etc. for all of the days in `great_days` using these files. Just make sure that the .dat files are in the same working directory as the scripts you're running. 
+
+## Using current results
+
+If you wish to use `minima_test` to get an idea how it works, you can use the results [here](https://github.com/nvieira-mcgill/cloud_killer/tree/master/results) for 
