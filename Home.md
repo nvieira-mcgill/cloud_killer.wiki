@@ -39,11 +39,11 @@ We can see from this plot that the walkers have burnt in around 150 steps in. We
 
 Which allows us to look at the relationship between different parameters. Currently, these plots show an unphysical correlation between parameters. However, we'll pretend that we're happy with this corner plot and extract the MCMC results. We'll also write them to a file. 
     
-    datafile = "MCMC_results.dat"
+    datafile = "results.dat"
     ck_lib.mcmc_write(test_date, chain, burnin, datafile)
 
 
-The file MCMC_results.dat will then contain something like:
+The file `results.dat` will then contain something like:
 
     400	0.2191255021182123	0.21111438136429184	0.22478188136362415	0.17959244555266032	0.18413146983490422	0.26908315055252463	0.24117259370309557	0.2657541228816286
 
@@ -62,7 +62,7 @@ Where the first entry is the day of interest and the following entries are the a
 Which will be useful later when producing minimum-albedo maps. Similarly, we can obtain some percentile of the MCMC results and write it to a file as well:
  
     percentile = 16 # 16% of MCMC results are below this percentile
-    percent_file = "MCMC_results_16per.dat"
+    percent_file = "results_16per.dat"
     ck_lib.mcmc_write_percentile(test_date, chain, burnin, percentile, percent_file)
 
 
@@ -75,13 +75,46 @@ And, we can similarly continuously append to this file to obtain the 16th percen
     ck_lib.map_into_eckert(albmap, day=test_date) 
 
 
-The first line will show only the mean albedo map plugged in to the forward model. Setting `nsamples=50` as in the second line, in addition to showing the lightcurve produced by the mean albedo map, 50 randomly selected albedo maps will also be fed into the forward model and shown. The final line will produce an Eckert IV projection of the albedo map onto Earth. 
+The first line will plot only the mean albedo map plugged in to the forward model. If we instead set `nsamples=50` as in the second line, 50 randomly selected albedo maps will also be fed into the forward model and shown. The final line will produce an Eckert IV projection of the albedo map onto Earth. 
 
 
 The above steps are essentially all carried out by the function `run_all()` in the script `lib_test`. To use this script, just comment out undesired functions in `run_all()` and test away. 
 
 
-If one completes the above for several days and appends them all to the same file, one can then use the script `cloud_killer.py` to prepare a minimum-albedo map over several days of data. 
+One can use the 16th and 84th percentiles of the MCMC results as a lower and upper bound on the results. If one follows the procedure of running emcee and extracting the mean, 16th percentile and 84th percentile of the MCMC results for several days of EPIC data, always appending the results to some file, one can then use `cloud_killer.py` to attempt to extract minimum-albedo maps over some set of days. 
 
 
 ## cloud_killer
+
+Say we have prepared three files for a series of days of EPIC data. These three files are `results.dat`, containing the mean MCMC results, `results_16per.dat`, containing the 16th percentile of these results, and `results_84per.dat`, containing the 84th percentile of these results. One can then instantiate a `MCMC_results` object with `cloud_killer` :
+
+    import cloud_killer as ck
+    res = ck.MCMC_results("results.dat", "results_16per.dat", "results_84per.dat")
+
+This object will then have a series of attributes which can be used to examine the results. If one instead has a particular series of dates in mind, one can instantiate an `MCMC_batch` object which spans these dates:
+
+    days = [396, 397, 398, 399, 400]
+    batch = ck.MCMC_batch("results.dat", "results_16per.dat", "results_84per.dat", days)
+
+
+This object has additional attributes, such as the minimum albedo at each slice of the map, which are not possessed by the `MCMC_results` class. The object also has attributes representing the lower and upper errors on each minimum. The errors are computed by minimizing the values of the lower (16th) and upper (84th) percentiles and obtaining the absolute value of the difference between these minima and the minimum albedo at each slice in the map. These attributes can be extracted and stored:
+
+
+    mins = batch.minima
+    lower_errors = batch.lower_errs
+    upper_errors = batch.upper_errs 
+
+
+And, with these quantities, one can plot a minimum-albedo map for the days given in the array `days`. As these quantities are automatically calculated when instantiating an `MCMC_batch` object, to see a plot of the albedo of each slice as a function of longitude, with errors,
+
+
+    batch.plot_minima()
+
+
+Is all that's needed. To see an Eckert projection instead, 
+
+
+    batch.plot_minima(eckert=True)
+
+
+Will suffice. Similarly to `lib_test`, all of these steps are carried out in `minima_test.py`. 
