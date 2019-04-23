@@ -12,7 +12,7 @@
 
 **6. Visualizing results:** feed the inferred albedo map into the forward model or produce an Eckert IV projection to visualize the results. 
 
-**7. Utility:**
+**7. Utility:** at present, a single function for computing the calendar date given some integer day. 
 
 These are outlined here. 
 
