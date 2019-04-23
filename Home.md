@@ -1,4 +1,4 @@
-Before attempting to use this software, read [Cowan et. al.](http://www.physics.mcgill.ca/~cowan/Mapping_Exoplanets.pdf) to understand the physics and principles behind this software. Then, read the [final report](https://drive.google.com/open?id=1CXMdYCPWseugoCDSq90USKobWEYUrkZo) I wrote before writing up this guide. 
+Before attempting to use this software, read [Cowan et. al.](http://www.physics.mcgill.ca/~cowan/Mapping_Exoplanets.pdf) to understand the physics and principles behind this software. Then, read the [final report](https://drive.google.com/open?id=10R10Ti6SwwC2PqRimzIEXdwL4QlpXxpO) I wrote before writing up this guide. 
 
 # How to use this software:
 
