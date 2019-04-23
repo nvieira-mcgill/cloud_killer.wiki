@@ -1,8 +1,17 @@
-Before attempting to use the software, read [Cowan et. al.](http://www.physics.mcgill.ca/~cowan/Mapping_Exoplanets.pdf) to understand the physics and principles behind this software. 
+Before attempting to use this software, read [Cowan et. al.](http://www.physics.mcgill.ca/~cowan/Mapping_Exoplanets.pdf) to understand the physics and principles behind this software. Then, read the [final report](https://drive.google.com/open?id=1CXMdYCPWseugoCDSq90USKobWEYUrkZo) I wrote before writing up this guide. 
 
 # How to use this software:
 
 Two scripts here make up the actual software: `cloud_killer_lib.py` and `cloud_killer.py`. Two others, `lib_test.py` and `minima_test.py`, are used to debug and test the software. Running through the function `run_all()` in `lib_test` will give you a good idea what functions are at your disposal to solve the inverse problem. Running through `cloud_killer` will tell you how we then take the albedo maps inferred from multiple 24h periods and combine them to try and make cloudless albedo maps. 
+
+## "Good" and "Great" days 
+The EPIC instrument acquires images of Earth between 13 and 22 times per 24h period. The result of this variation is that certain 24h-lightcurves simply have a better time resolution and are easier/more interesting to fit. I've therefore defined "good" days to be days which, first of all, do not contain any NaNs (Not A Number) in their lightcurve. "Great" days are days which do not contain nans and also contain at least 17 data points over a 24h period. If you want to use these good or great days, I've written these days to two files, `good_days.dat` and `great_days.dat`, for this purpose. These files are contained [here.](https://github.com/nvieira-mcgill/cloud_killer/tree/master/good_great) The great days are used, for example, in `lib_test()`:    
+
+   df = open("great_days.dat", "r")     contents = df.readlines()
+        great_days = [int(c) for c in contents]
+        test_date = random.choice(great_days)
+        df.close()
+
 
 ## cloud_killer_lib
 
