@@ -1,10 +1,17 @@
 `cloud_killer_lib` contains functions divided into the following sections:
+
 **1. EPIC data:** extracting the EPIC data of interest.
+
 **2. Forward model:** the kernel and lightcurve as defined by the forward model.
+
 **3. Statistics:** quantities such as the prior, posterior, etc. needed for MCMC.
+
 **4. Emcee:** the actual MCMC. Initialize walkers, make a Markov chain, plot the walkers for one or more parameters, etc.
+
 **5. MCMC results:** extract the mean parameters, or whatever percentile you wish, from the MCMC results. Write them to files. 
+
 **6. Visualizing results:** feed the inferred albedo map into the forward model or produce an Eckert IV projection to visualize the results. 
+
 **7. Utility **
 
 These are outlined here. 
