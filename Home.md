@@ -22,20 +22,23 @@ This produces a plot of the raw EPIC lightcurve for this date. To obtain a Marko
     ndim = 8
     chain = ck_lib.make_chain(nwalkers, nsteps, ndim, day=test_date)
 
+
 Which returns a Markov chain composed of `nwalkers` walkers which take `nsteps` steps in an `ndim`-dimensional albedo-space. We can then plot all of the walkers' paths, to see if the walkers have successfully burnt in.
     
     ck_lib.plot_walkers_all(chain) # plot walkers' paths
+
 
 We can see from this plot that the walkers have burnt in around 150 steps in. We can then produce a corner plot of the albedo parameters which omits the burnin:
 
     burnin = 150
     ck_lib.cornerplot(chain, burnin) # corner plot
 
+
 Which allows us to look at the relationship between different parameters. Currently, these plots show an unphysical correlation between parameters. However, we'll pretend that we're happy with this corner plot and extract the MCMC results. We'll also write them to a file. 
     
-    albmap = ck_lib.mcmc_results(chain, burnin) # get the map
     datafile = "MCMC_results.dat"
     ck_lib.mcmc_write(test_date, chain, burnin, datafile)
+
 
 The file MCMC_results.dat will then contain something like:
 
@@ -52,33 +55,21 @@ Where the first entry is the day of interest and the following entries are the a
 	400	0.2191255021182123	0.21111438136429184	0.22478188136362415	0.17959244555266032	0.18413146983490422	0.26908315055252463	0.24117259370309557	0.2657541228816286
     ...
 
+
 Which will be useful later when producing minimum-albedo maps. Similarly, we can obtain some percentile of the MCMC results and write it to a file as well:
  
     percentile = 16 # 16% of MCMC results are below this percentile
-    alb_pers = ck_lib.mcmc_percentiles(chain, burnin, percentile)
     percent_file = "MCMC_results_16per.dat"
-    ck_lib.mcmc_write_percentile(test_date, chaino, burnin, 
-                                         percentiles, datafile) 
+    ck_lib.mcmc_write_percentile(test_date, chain, burnin, percentile, percent_file)
+
+
+And, we can similarly continuously append to this file to obtain the 16th percentile for several days' albedo maps. If we want to see what the MCMC results actually look like, we can either plug the obtained albedo map back into the forward model and compare to the raw EPIC data or plot the albedo map via an Eckert IV projection. These 2 methods are both shown here: 
  
-    
-    # Write to files
-    if datafile != None:    
-        #ck_lib.mcmc_write(test_date, chaino, burnin, datafile) # mean params 
-        if percentiles != None:
-            ck_lib.mcmc_write_percentile(test_date, chaino, burnin, 
-                                         percentiles, datafile) # percentiles 
-    
-    # Quality of MCMC fits: plots/Eckert projections
-    ck_lib.map_into_fwdmod(chaino, burnin, day=test_date) # one map
-    ck_lib.map_into_fwdmod(chaino, burnin, nsamples=50, day=test_date) # multi
-    ck_lib.map_into_eckert(albmap, day=test_date) # eckert projection
-***
-**`make_chain(nwalkers, nsteps, ndim, day=None, alpha=None)`**
+    ck_lib.map_into_fwdmod(chain, burnin, day=test_date) 
+    ck_lib.map_into_fwdmod(chain, burnin, nsamples=50, day=test_date)
 
-**Input:** the number of albedo slices (parameters) being fit, the number of 
-    walkers, and the number of steps to take in the chain, and either the day
-    of interest in the EPIC data or an array of artificial albedos 
+    albmap = ck_lib.mcmc_results(chain, burnin) 
+    ck_lib.map_into_eckert(albmap, day=test_date) 
 
-**Output:** an emcee sampler object's chain
-***
-Which can be used to prepare an actual emcee sampler chain for some number of walkers nwalkers, some number of steps nsteps, and some number of longitudinal slices ndim. 
+
+The first line will show only the mean albedo map plugged in to the forward model. Setting `nsamples=50` as in the second line, in addition to showing the lightcurve produced by the mean albedo map, 50 randomly selected albedo maps will also be fed into the forward model and shown. The final line will produce an Eckert IV projection of the albedo map onto Earth. 
