@@ -134,4 +134,4 @@ Which allows you to randomly select a great date for testing. Similarly, you can
 
 ## Using current results
 
-If you wish to use `minima_test` to get an idea how it works without obtaining your own files of MCMC results, you can use the results [here](https://github.com/nvieira-mcgill/cloud_killer/tree/master/results_20190411) for the mean, 16th, and 84th percentiles for 6-slice and 8-slice maps. 
+If you wish to use `minima_test.py` to get an idea how it works without obtaining your own files of MCMC results, you can use the results [here](https://github.com/nvieira-mcgill/cloud_killer/tree/master/results_20190411) for the mean, 16th, and 84th percentiles for 6-slice and 8-slice maps. 
