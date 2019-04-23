@@ -1,4 +1,4 @@
-Before attempting to use this software, read [Cowan et al](http://www.physics.mcgill.ca/~cowan/Mapping_Exoplanets.pdf) to understand the physics and principles behind this software. Then, read the [final report](https://drive.google.com/open?id=10R10Ti6SwwC2PqRimzIEXdwL4QlpXxpO) I wrote before writing up this guide. 
+Before attempting to use this software, read [Cowan et al](http://www.physics.mcgill.ca/~cowan/Mapping_Exoplanets.pdf) to understand the physics and principles behind this software. Then, read the [final report](https://drive.google.com/open?id=10R10Ti6SwwC2PqRimzIEXdwL4QlpXxpO) I wrote before writing up this guide. It also doesn't hurt to read [Dan Foreman-Mackey's guide](http://dfm.io/emcee/current/user/line/) on basic usage of emcee.
 
 # How to use this software:
 
