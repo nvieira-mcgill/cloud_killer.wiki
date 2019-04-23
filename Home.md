@@ -32,7 +32,7 @@ Which returns a Markov chain composed of `nwalkers` walkers which take `nsteps` 
     ck_lib.plot_walkers_all(chain) 
 
 
-We can see from this plot that the walkers have burnt in around 150 steps in. We can then produce a corner plot of the albedo parameters which omits the burnin:
+Say we estimate a burnin period of 150 steps. We can then produce a corner plot of the albedo parameters which omits the burnin:
 
     burnin = 150
     ck_lib.cornerplot(chain, burnin) 
