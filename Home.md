@@ -6,16 +6,19 @@ Two scripts here make up the actual software: `cloud_killer_lib.py` and `cloud_k
 
 ## cloud_killer_lib
 
-A series of helper functions have been written to import EPIC data, compute the forward model as defined in Cowan et al., and compute the Bayesian probabilities required by the `emcee` module which handles all of the MCMC. 
+A series of helper functions have been written to import EPIC data, compute the forward model as defined in Cowan et al., and compute the Bayesian probabilities required by the `emcee` module which handles all of the MCMC. These are documented here. 
 
-Here, we show everything which can actually be done `with cloud_killer_lib`. We look at the light curve from day 400 of the EPIC data (where day 1 was 13 June 2015) here for example. We prepare an 8-slice albedo map. First, to see the raw EPIC data:
+In this section, we instead show everything which can actually be done with `cloud_killer_lib`. We look at the light curve from day 400 of the EPIC data (where day 1 was 13 June 2015) for example. We prepare an 8-slice albedo map. Note that, at present, certain functions can only be used with 6 OR 8-slice albedo maps. 
+
+
+First, to see the raw EPIC data:
  
     import cloud_killer_lib as ck_lib
     test_date = 400
     ck_lib.EPIC_data(test_date)
 
 
-This produces a plot of the raw EPIC lightcurve for this date. To obtain a Markov chain for this day of EPIC data:
+This produces a plot of the raw EPIC lightcurve for this date. To perform the actual MCMC and obtain a Markov chain for this day of EPIC data, we set a number of walkers, a number of steps to take, and the number of longitudinal slices in our albedo map:
 
     nwalkers = 100
     nsteps = 500
@@ -25,13 +28,13 @@ This produces a plot of the raw EPIC lightcurve for this date. To obtain a Marko
 
 Which returns a Markov chain composed of `nwalkers` walkers which take `nsteps` steps in an `ndim`-dimensional albedo-space. We can then plot all of the walkers' paths, to see if the walkers have successfully burnt in.
     
-    ck_lib.plot_walkers_all(chain) # plot walkers' paths
+    ck_lib.plot_walkers_all(chain) 
 
 
 We can see from this plot that the walkers have burnt in around 150 steps in. We can then produce a corner plot of the albedo parameters which omits the burnin:
 
     burnin = 150
-    ck_lib.cornerplot(chain, burnin) # corner plot
+    ck_lib.cornerplot(chain, burnin) 
 
 
 Which allows us to look at the relationship between different parameters. Currently, these plots show an unphysical correlation between parameters. However, we'll pretend that we're happy with this corner plot and extract the MCMC results. We'll also write them to a file. 
@@ -73,3 +76,12 @@ And, we can similarly continuously append to this file to obtain the 16th percen
 
 
 The first line will show only the mean albedo map plugged in to the forward model. Setting `nsamples=50` as in the second line, in addition to showing the lightcurve produced by the mean albedo map, 50 randomly selected albedo maps will also be fed into the forward model and shown. The final line will produce an Eckert IV projection of the albedo map onto Earth. 
+
+
+The above steps are essentially all carried out by the function `run_all()` in the script `lib_test`. To use this script, just comment out undesired functions in `run_all()` and test away. 
+
+
+If one completes the above for several days and appends them all to the same file, one can then use the script `cloud_killer.py` to prepare a minimum-albedo map over several days of data. 
+
+
+## cloud_killer
