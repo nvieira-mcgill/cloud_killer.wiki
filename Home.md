@@ -49,7 +49,7 @@ The file `results.dat` will then contain something like:
     400	0.2191255021182123	0.21111438136429184	0.22478188136362415	0.17959244555266032	0.18413146983490422	0.26908315055252463	0.24117259370309557	0.2657541228816286
 
 
-Where the first entry is the day of interest and the following entries are the albedo values contained in the array `albmap`. If this datafile does not already exist, it will be created. However, if it already exists, it will instead append this line to the existing file. This can be used to create a file containing multiple days' results. For example:
+Where the first entry is the day of interest and the following entries are the mean albedos at each slice. If this datafile does not already exist, it will be created. However, if it already exists, it will instead append this line to the existing file. This can be used to create a file containing multiple days' results. For example:
 
     ...
     396	0.18766748739356387	0.2377121391548301	0.18763556152286184	0.18809199803058355	0.20439031382236414	0.2702483654126977	0.24158976808976784	0.26487759653774845	
@@ -134,4 +134,4 @@ Which allows you to randomly select a great date for testing. Similarly, you can
 
 ## Using current results
 
-If you wish to use `minima_test.py` to get an idea how it works without obtaining your own files of MCMC results, you can use the results [here](https://github.com/nvieira-mcgill/cloud_killer/tree/master/results_20190411) for the mean, 16th, and 84th percentiles for 6-slice and 8-slice maps. 
+If you want to use `minima_test.py` to get an idea how to prepare a minimum-albedo map without producing your own files of MCMC results, you can use the results [here](https://github.com/nvieira-mcgill/cloud_killer/tree/master/results_20190411) for the mean, 16th, and 84th percentiles for 6-slice and 8-slice maps. 
