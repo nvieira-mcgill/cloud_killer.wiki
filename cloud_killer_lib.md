@@ -12,7 +12,7 @@
 
 **6. Visualizing results:** feed the inferred albedo map into the forward model or produce an Eckert IV projection to visualize the results. 
 
-**7. Utility **
+**7. Utility:**
 
 These are outlined here. 
 
