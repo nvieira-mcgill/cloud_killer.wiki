@@ -87,7 +87,7 @@ One can use the 16th and 84th percentiles of the MCMC results as a lower and upp
 
 ## cloud_killer
 
-Complete documentation for this script can be found [here.](https://github.com/nvieira-mcgill/cloud_killer/wiki/cloud_killer). Say we have prepared three files for a series of days of EPIC data. These three files are `results.dat`, containing the mean MCMC results, `results_16per.dat`, containing the 16th percentile of these results, and `results_84per.dat`, containing the 84th percentile of these results. One can then instantiate a `MCMC_results` object with `cloud_killer.py` :
+Complete documentation for this script can be found [here.](https://github.com/nvieira-mcgill/cloud_killer/wiki/cloud_killer) Say we have prepared three files for a series of days of EPIC data. These three files are `results.dat`, containing the mean MCMC results, `results_16per.dat`, containing the 16th percentile of these results, and `results_84per.dat`, containing the 84th percentile of these results. One can then instantiate a `MCMC_results` object with `cloud_killer.py` :
 
     import cloud_killer as ck
     res = ck.MCMC_results("results.dat", "results_16per.dat", "results_84per.dat")
