@@ -5,8 +5,6 @@ Before attempting to use this software, read [Cowan et. al.](http://www.physics.
 Two scripts here make up the actual software: `cloud_killer_lib.py` and `cloud_killer.py`. Two others, `lib_test.py` and `minima_test.py`, are used to debug and test the software. Running through the function `run_all()` in `lib_test` will give you a good idea what functions are at your disposal to solve the inverse problem. Running through `cloud_killer` will tell you how we then take the albedo maps inferred from multiple 24h periods and combine them to try and make cloudless albedo maps. 
 
 
-
-
 ## cloud_killer_lib
 
 A series of helper functions have been written to import EPIC data, compute the forward model as defined in Cowan et al., and compute the Bayesian probabilities required by the `emcee` module which handles all of the MCMC. These are documented here. 
@@ -136,4 +134,4 @@ Which allows you to randomly select a great date for testing. Similarly, you can
 
 ## Using current results
 
-If you wish to use `minima_test` to get an idea how it works, you can use the results [here](https://github.com/nvieira-mcgill/cloud_killer/tree/master/results) for 
+If you wish to use `minima_test` to get an idea how it works, you can use the results [here](https://github.com/nvieira-mcgill/cloud_killer/tree/master/results_20190411) for the mean, 16th, and 84th percentiles for 6-slice and 8-slice maps. 
