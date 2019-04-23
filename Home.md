@@ -7,7 +7,7 @@ Two scripts here make up the actual software: `cloud_killer_lib.py` and `cloud_k
 
 ## cloud_killer_lib
 
-A series of helper functions have been written to import EPIC data, compute the forward model as defined in Cowan et al., and compute the Bayesian probabilities required by the `emcee` module which handles all of the MCMC. These are documented here. 
+A series of helper functions have been written to import EPIC data, compute the forward model as defined in Cowan et al., and compute the Bayesian probabilities required by the `emcee` module which handles all of the MCMC. These are documented [here.](https://github.com/nvieira-mcgill/cloud_killer/wiki/cloud_killer_lib) 
 
 In this section, we instead show everything which can actually be done with `cloud_killer_lib`. We look at the light curve from day 400 of the EPIC data (where day 1 was 13 June 2015) for example. We prepare an 8-slice albedo map. Note that, at present, certain functions can only be used with 6 OR 8-slice albedo maps. 
 
@@ -87,7 +87,7 @@ One can use the 16th and 84th percentiles of the MCMC results as a lower and upp
 
 ## cloud_killer
 
-Say we have prepared three files for a series of days of EPIC data. These three files are `results.dat`, containing the mean MCMC results, `results_16per.dat`, containing the 16th percentile of these results, and `results_84per.dat`, containing the 84th percentile of these results. One can then instantiate a `MCMC_results` object with `cloud_killer.py` :
+Complete documentation for this script can be found [here.](https://github.com/nvieira-mcgill/cloud_killer/wiki/cloud_killer). Say we have prepared three files for a series of days of EPIC data. These three files are `results.dat`, containing the mean MCMC results, `results_16per.dat`, containing the 16th percentile of these results, and `results_84per.dat`, containing the 84th percentile of these results. One can then instantiate a `MCMC_results` object with `cloud_killer.py` :
 
     import cloud_killer as ck
     res = ck.MCMC_results("results.dat", "results_16per.dat", "results_84per.dat")
