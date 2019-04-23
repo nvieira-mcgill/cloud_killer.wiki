@@ -2,7 +2,7 @@ Before attempting to use this software, read [Cowan et. al.](http://www.physics.
 
 # How to use this software:
 
-Two scripts here make up the actual software: `cloud_killer_lib.py` and `cloud_killer.py`. Two others, `lib_test.py` and `minima_test.py`, are used to debug and test the software. Running through the function `run_all()` in `lib_test` will give you a good idea what functions are at your disposal to solve the inverse problem. Running through `cloud_killer` will tell you how we then take the albedo maps inferred from multiple 24h periods and combine them to try and make cloudless albedo maps. 
+Two scripts here make up the actual software: `cloud_killer_lib.py` and `cloud_killer.py`. Two others, `lib_test.py` and `minima_test.py`, are used to debug and test the software. Running through the function `run_all()` in `lib_test.py` will give you a good idea what functions are at your disposal to solve the inverse problem. Running through `cloud_killer.py` will tell you how we then take the albedo maps inferred from multiple 24h periods and combine them to try and make cloudless albedo maps. 
 
 
 ## cloud_killer_lib
@@ -79,7 +79,7 @@ And, we can similarly continuously append to this file to obtain the 16th percen
 The first line will plot only the mean albedo map plugged in to the forward model. If we instead set `nsamples=50` as in the second line, 50 randomly selected albedo maps will also be fed into the forward model and shown. The final line will produce an Eckert IV projection of the albedo map onto Earth. 
 
 
-The above steps are essentially all carried out by the function `run_all()` in the script `lib_test`. To use this script, just comment out undesired functions in `run_all()` and test away. 
+The above steps are essentially all carried out by the function `run_all()` in the script `lib_test.py`. To use this script, just comment out undesired functions in `run_all()` and test away. 
 
 
 One can use the 16th and 84th percentiles of the MCMC results as a lower and upper bound on the results. If one follows the procedure of running emcee and extracting the mean, 16th percentile and 84th percentile of the MCMC results for several days of EPIC data, always appending the results to some file, one can then use `cloud_killer.py` to attempt to extract minimum-albedo maps over some set of days. 
@@ -87,7 +87,7 @@ One can use the 16th and 84th percentiles of the MCMC results as a lower and upp
 
 ## cloud_killer
 
-Say we have prepared three files for a series of days of EPIC data. These three files are `results.dat`, containing the mean MCMC results, `results_16per.dat`, containing the 16th percentile of these results, and `results_84per.dat`, containing the 84th percentile of these results. One can then instantiate a `MCMC_results` object with `cloud_killer` :
+Say we have prepared three files for a series of days of EPIC data. These three files are `results.dat`, containing the mean MCMC results, `results_16per.dat`, containing the 16th percentile of these results, and `results_84per.dat`, containing the 84th percentile of these results. One can then instantiate a `MCMC_results` object with `cloud_killer.py` :
 
     import cloud_killer as ck
     res = ck.MCMC_results("results.dat", "results_16per.dat", "results_84per.dat")
@@ -118,11 +118,11 @@ Is all that's needed. To see an Eckert projection instead,
     batch.plot_minima(eckert=True)
 
 
-Will suffice. Similarly to `lib_test`, all of these steps are carried out in `minima_test.py`. 
+Will suffice. Similarly to `lib_test.py`, all of these steps are carried out in `minima_test.py`. 
 
 
 ## "Good" and "Great" days 
-The EPIC instrument acquires images of Earth between 13 and 22 times per 24h period. The result of this variation is that certain 24h-lightcurves simply have a better time resolution and are easier/more interesting to fit. I've therefore defined "good" days to be days which, first of all, do not contain any NaNs (Not A Number) in their lightcurve. "Great" days are days which do not contain nans and also contain at least 17 data points over a 24h period. If you want to use these good or great days, I've written these days to two files, `good_days.dat` and `great_days.dat`, for this purpose. These files are contained [here.](https://github.com/nvieira-mcgill/cloud_killer/tree/master/good_great) The great days are used, for example, in the `run_all()` function in `lib_test()`:    
+The EPIC instrument acquires images of Earth between 13 and 22 times per 24h period. The result of this variation is that certain 24h-lightcurves simply have a better time resolution and are easier/more interesting to fit. I've therefore defined "good" days to be days which, first of all, do not contain any NaNs (Not A Number) in their lightcurve. "Great" days are days which do not contain nans and also contain at least 17 data points over a 24h period. If you want to use these good or great days, I've written these days to two files, `good_days.dat` and `great_days.dat`, for this purpose. These files are contained [here.](https://github.com/nvieira-mcgill/cloud_killer/tree/master/good_great) The great days are used, for example, in the `run_all()` function in `lib_test.py`:    
 
     df = open("great_days.dat", "r")     
     contents = df.readlines()
@@ -130,8 +130,8 @@ The EPIC instrument acquires images of Earth between 13 and 22 times per 24h per
     test_date = random.choice(great_days)
     df.close()
 
-Which allows you to randomly select a great date for testing. Similarly, you can use a for-loop to produce a chain, extract the results, write them to a file, etc. for all of the days in `great_days` using these files. Just make sure that the .dat files are in the same working directory as the scripts you're running. 
+Which allows you to randomly select a great date for testing. Similarly, you can use a for-loop to produce a chain, extract the results, write them to a file, etc. for all of the days in `great_days` using these files. 
 
 ## Using current results
 
-If you wish to use `minima_test` to get an idea how it works, you can use the results [here](https://github.com/nvieira-mcgill/cloud_killer/tree/master/results_20190411) for the mean, 16th, and 84th percentiles for 6-slice and 8-slice maps. 
+If you wish to use `minima_test` to get an idea how it works without obtaining your own files of MCMC results, you can use the results [here](https://github.com/nvieira-mcgill/cloud_killer/tree/master/results_20190411) for the mean, 16th, and 84th percentiles for 6-slice and 8-slice maps. 
